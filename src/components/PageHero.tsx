@@ -1,0 +1,1 @@
+export function PageHero({tag,title,desc}:{tag:string;title:string;desc:string}){return <div className="page-hero"><div className="wrap"><span className="eyebrow red">{tag}</span><h1>{title}</h1><p>{desc}</p></div></div>}
