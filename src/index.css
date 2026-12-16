@@ -155,3 +155,9 @@
 :root[data-theme='dark'] .wa-copy small { color: #afbeb7; }
 :root[data-theme='dark'] .map-label { color: #f0f5f2; background: #1a2520; border: 1px solid #42564d; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
 :root[data-theme='dark'] .map-label small { color: #c2cec8; }
+:root[data-theme='dark'] .official-note { color: #d2ddd7; background: #202e28; border: 1px solid #3a5147; }
+:root[data-theme='dark'] .official-note svg { color: #edca78; }
+:root[data-theme='dark'] .helpline { color: #c8d4ce; background: #18221e; border: 1px solid #354940; }
+:root[data-theme='dark'] .helpline b { color: #f0f5f2; }
+:root[data-theme='dark'] .helpline a { color: #83dfbd; }
+:root[data-theme='dark'] .helpline a:hover { color: #b2f2d7; }
