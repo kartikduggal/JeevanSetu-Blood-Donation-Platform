@@ -161,3 +161,5 @@
 :root[data-theme='dark'] .helpline b { color: #f0f5f2; }
 :root[data-theme='dark'] .helpline a { color: #83dfbd; }
 :root[data-theme='dark'] .helpline a:hover { color: #b2f2d7; }
+:root[data-theme='dark'] .admin-alert { color: #d2ddd7; background: #202e28; border: 1px solid #3a5147; }
+:root[data-theme='dark'] .admin-alert svg { color: #edca78; }
