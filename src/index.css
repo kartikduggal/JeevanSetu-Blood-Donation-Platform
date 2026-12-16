@@ -164,3 +164,9 @@
 :root[data-theme='dark'] .admin-alert { color: #d2ddd7; background: #202e28; border: 1px solid #3a5147; }
 :root[data-theme='dark'] .admin-alert svg { color: #edca78; }
 :root[data-theme='dark'] .admin-stats .stat b { color: #b9e7d3; }
+:root[data-theme='dark'] .group-row { background: #202e28; border: 1px solid #354940; }
+:root[data-theme='dark'] .group-row small { color: #aab9b4; }
+:root[data-theme='dark'] .group-row b { color: #e1ebe6; }
+:root[data-theme='dark'] .filter-btn { color: #dce6e1; background: #18221e; border-color: #42564d; }
+:root[data-theme='dark'] .filter-btn:hover { background: #25332d; }
+:root[data-theme='dark'] .filter-btn .coming { color: #ead9a3; background: #3b3423; }
