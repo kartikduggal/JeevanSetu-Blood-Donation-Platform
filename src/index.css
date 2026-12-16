@@ -170,3 +170,12 @@
 :root[data-theme='dark'] .filter-btn { color: #dce6e1; background: #18221e; border-color: #42564d; }
 :root[data-theme='dark'] .filter-btn:hover { background: #25332d; }
 :root[data-theme='dark'] .filter-btn .coming { color: #ead9a3; background: #3b3423; }
+@media (max-width: 1199px) {
+  :root[data-theme='dark'] .links { color: #e8efec; background: #18221e; border-color: #354940; }
+  :root[data-theme='dark'] .primary-links > a, :root[data-theme='dark'] .mobile-links > a { color: #dce6e1; }
+  :root[data-theme='dark'] .primary-links > a:hover, :root[data-theme='dark'] .mobile-links > a:hover { background: #302325; color: #fff; }
+  :root[data-theme='dark'] .mobile-links { border-color: #354940; }
+  :root[data-theme='dark'] .nav-controls .lang { background: #1a2520; border-color: #42564d; }
+  :root[data-theme='dark'] .nav-controls .lang select { color: #e8efec; background: transparent; }
+  :root[data-theme='dark'] .links .login { color: #e8efec; background: #1a2520; border-color: #42564d; }
+}
