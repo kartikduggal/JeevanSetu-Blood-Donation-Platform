@@ -163,3 +163,4 @@
 :root[data-theme='dark'] .helpline a:hover { color: #b2f2d7; }
 :root[data-theme='dark'] .admin-alert { color: #d2ddd7; background: #202e28; border: 1px solid #3a5147; }
 :root[data-theme='dark'] .admin-alert svg { color: #edca78; }
+:root[data-theme='dark'] .admin-stats .stat b { color: #b9e7d3; }
