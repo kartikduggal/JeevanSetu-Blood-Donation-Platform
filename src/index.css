@@ -149,3 +149,9 @@
 :root[data-theme='dark'] .faq-item:hover, :root[data-theme='dark'] .service-card:hover { background-color: #1c2924; }
 :root[data-theme='dark'] .login-wrap .success { color: #e8efec; }
 :root[data-theme='dark'] .brandmark { color: #ff8a90; }
+:root[data-theme='dark'] .whatsapp-fallback { color: #e8efec; background: #1b2923; border-color: #365247; }
+:root[data-theme='dark'] .wa-copy b { color: #f0f5f2; }
+:root[data-theme='dark'] .wa-copy p { color: #c8d4ce; }
+:root[data-theme='dark'] .wa-copy small { color: #afbeb7; }
+:root[data-theme='dark'] .map-label { color: #f0f5f2; background: #1a2520; border: 1px solid #42564d; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
+:root[data-theme='dark'] .map-label small { color: #c2cec8; }
