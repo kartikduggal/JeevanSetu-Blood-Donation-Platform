@@ -179,3 +179,77 @@
   :root[data-theme='dark'] .nav-controls .lang select { color: #e8efec; background: transparent; }
   :root[data-theme='dark'] .links .login { color: #e8efec; background: #1a2520; border-color: #42564d; }
 }
+
+/* ── Enhancements: request blood, eligibility checker, nav ───────────────── */
+.links .nav-urgent{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:9px;padding:9px 12px}
+.links .nav-urgent:hover{background:var(--red-dark);color:#fff}
+.urgent-alert{background:#fff1ef;color:var(--red-dark);font-size:12px;line-height:1.5}
+.urgent-alert a{font-weight:800;text-decoration:underline}
+.request-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:19px;align-items:start}
+.request-aside{display:grid;gap:12px}
+.compat-box{margin-top:18px;padding:14px;border-radius:10px;background:var(--pale);display:grid;gap:9px;font-size:11px;color:#4c5a5b}
+.compat-box small{color:var(--muted)}
+.compat-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:38px;text-align:center;padding:5px 8px;border-radius:999px;border:1px dashed #d9dfdc;color:#a3adaa;font-weight:700;font-size:11px}
+.chip.ok{border:1px solid var(--green);background:var(--green-pale);color:var(--green)}
+.search-panel .radius-inline{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+.search-panel .radius-inline select{width:auto}
+.request-list{display:grid;gap:14px;margin-top:28px}
+.request-card{display:grid;gap:16px}
+.request-card.cancelled{opacity:.65}
+.request-card-head{display:flex;gap:14px;align-items:center}
+.request-card-head h3{margin:0 0 4px;font-size:15px}
+.request-card-head p{display:flex;align-items:center;gap:5px;margin:0;color:var(--muted);font-size:11px;flex-wrap:wrap}
+.request-card-head .urgency-tag{margin-left:auto}
+.blood-badge{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:15px}
+.urgency-tag{padding:6px 10px;border-radius:999px;background:#f1f4f2;color:#5c6a6c;font-size:10px;font-weight:700;white-space:nowrap}
+.urgency-tag.critical{background:#fde6e3;color:var(--red-dark)}
+.journey-steps.tracker{grid-template-columns:repeat(4,1fr)}
+.journey-steps.tracker small{font-size:10px;max-width:none}
+.request-donors{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:11px}
+.donor-pill{padding:5px 10px;border-radius:999px;background:var(--green-pale);color:var(--green);font-weight:600}
+.request-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.request-actions>div{display:flex;gap:8px;flex-wrap:wrap}
+.eligibility-result{display:grid;gap:14px;border-top:4px solid var(--border)}
+.eligibility-result.ok{border-top-color:var(--green)}
+.eligibility-result.wait{border-top-color:var(--red)}
+.eligibility-result.discuss{border-top-color:#d0a243}
+.eligibility-result .hero-actions{margin:4px 0 0}
+.next-date{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;color:var(--ink)}
+.verdict-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.verdict-list li{display:flex;gap:10px;align-items:flex-start;font-size:12px}
+.verdict-list li svg{flex:none;width:18px;height:18px;margin-top:1px}
+.verdict-list li.ok svg{color:var(--green)}
+.verdict-list li.wait svg{color:var(--red)}
+.verdict-list li.discuss svg{color:#c0912f}
+.verdict-list span{display:grid;gap:2px}
+.verdict-list small{color:var(--muted);font-size:11px}
+@media(max-width:900px){.request-layout{grid-template-columns:1fr}}
+@media(max-width:720px){.request-card-head{flex-wrap:wrap}.request-card-head .urgency-tag{margin-left:0}.journey-steps.tracker{grid-template-columns:repeat(4,1fr)}}
+/* Dark mode for the request-blood and eligibility pages (follows the palette in :root[data-theme='dark']) */
+:root[data-theme='dark'] .links .nav-urgent, :root[data-theme='dark'] .primary-links > a.nav-urgent { color: #fff; background: #a9343e; }
+:root[data-theme='dark'] .links .nav-urgent:hover, :root[data-theme='dark'] .primary-links > a.nav-urgent:hover { color: #fff; background: #902a34; }
+:root[data-theme='dark'] .urgent-alert { color: #ffc9cc; background: #3a2427; border-color: #5a343a; }
+:root[data-theme='dark'] .urgent-alert a { color: #ffd9db; }
+:root[data-theme='dark'] .compat-box { color: #d2ddd7; background: #202e28; border: 1px solid #3a5147; }
+:root[data-theme='dark'] .chip { color: #7d8e87; border-color: #44584f; }
+:root[data-theme='dark'] .chip.ok { color: #9fe0c4; background: #213c31; border-color: #4f9a7d; }
+:root[data-theme='dark'] .donor-pill { color: #9fe0c4; background: #213c31; }
+:root[data-theme='dark'] .request-card-head h3, :root[data-theme='dark'] .next-date,
+:root[data-theme='dark'] .verdict-list li { color: #e8efec; }
+:root[data-theme='dark'] .urgency-tag { color: #c8d4ce; background: #25332d; }
+:root[data-theme='dark'] .urgency-tag.critical { color: #ffb3b8; background: #4a262b; }
+:root[data-theme='dark'] .blood-badge { background: #a9343e; }
+:root[data-theme='dark'] .journey-steps.tracker .journey-step { color: #8d9e97; }
+:root[data-theme='dark'] .journey-steps.tracker .journey-step > span { color: #c8d4ce; background: #18221e; border-color: #42564d; }
+:root[data-theme='dark'] .journey-steps.tracker .journey-step.active { color: #83d4b2; }
+:root[data-theme='dark'] .journey-steps.tracker .journey-step.active > span { color: #fff; background: #286b59; border-color: #4f9a7d; }
+:root[data-theme='dark'] .journey-steps.tracker .journey-step.earlier > span { color: #9fe0c4; border-color: #4f9a7d; }
+:root[data-theme='dark'] .journey-status { color: #83d4b2; }
+:root[data-theme='dark'] .verdict-list li.ok svg { color: #83d4b2; }
+:root[data-theme='dark'] .verdict-list li.wait svg { color: #ff8990; }
+:root[data-theme='dark'] .verdict-list li.discuss svg { color: #edca78; }
+:root[data-theme='dark'] .eligibility-result.ok { border-top-color: #4f9a7d; }
+:root[data-theme='dark'] .eligibility-result.wait { border-top-color: #c0444d; }
+:root[data-theme='dark'] .eligibility-result.discuss { border-top-color: #edca78; }
+:root[data-theme='dark'] .danger-btn { color: #ff9ca2; }
