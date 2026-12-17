@@ -14,6 +14,8 @@ import { Organ } from './pages/OrganDonationPage'
 import { Organization } from './pages/OrganizationPage'
 import { OrganizationRegister } from './pages/OrganizationRegisterPage'
 import { Resources } from './pages/ResourcesPage'
+import { RequestBlood } from './pages/RequestBloodPage'
+import { Eligibility } from './pages/EligibilityPage'
 
 export default function App() {
   return <BrowserRouter basename={import.meta.env.BASE_URL}><SiteLayout><Routes>
@@ -32,6 +34,8 @@ export default function App() {
     <Route path="/admin" element={<Admin/>}/>
     <Route path="/login" element={<Login/>}/>
     <Route path="/resources" element={<Resources/>}/>
+    <Route path="/request-blood" element={<RequestBlood/>}/>
+    <Route path="/eligibility" element={<Eligibility/>}/>
     <Route path="*" element={<Home/>}/>
   </Routes></SiteLayout></BrowserRouter>
 }
