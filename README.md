@@ -1,4 +1,4 @@
-# JeevanSetu
+# Rakt Milan
 
 A responsive React + TypeScript prototype for a humanitarian platform focused on blood donation assistance and organ donation awareness in India.
 
