@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +22,13 @@ class Settings(BaseSettings):
         extra="ignore",
         case_sensitive=False,
     )
+
+    @field_validator("database_url")
+    @classmethod
+    def require_mysql_driver(cls, value: str | None) -> str | None:
+        if value is not None and not value.startswith("mysql+pymysql://"):
+            raise ValueError("DATABASE_URL must use the mysql+pymysql driver.")
+        return value
 
     @property
     def allowed_origins(self) -> list[str]:

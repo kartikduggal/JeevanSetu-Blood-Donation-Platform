@@ -1,25 +1,26 @@
 services:
   db:
-    image: postgis/postgis:16-3.4
+    image: mysql:8.4
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in backend/.env}
-      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in backend/.env}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in backend/.env}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in backend/.env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in backend/.env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in backend/.env}
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 20
 
   api:
     build: .
     env_file: .env
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}?charset=utf8mb4
     ports:
       - "8000:8000"
     depends_on:
@@ -27,4 +28,4 @@ services:
         condition: service_healthy
 
 volumes:
-  postgres_data:
+  mysql_data:

@@ -1,4 +1,4 @@
-"""Lazy PostgreSQL engine and request-scoped SQLAlchemy session dependency."""
+"""Lazy MySQL engine and request-scoped SQLAlchemy session dependency."""
 
 from collections.abc import Generator
 from functools import lru_cache
