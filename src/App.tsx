@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { SiteLayout } from './layouts/SiteLayout'
 import { About } from './pages/AboutPage'
 import { Admin } from './pages/AdminPage'
+import { CentreDesk } from './pages/CentreDeskPage'
 import { CampSubmit } from './pages/CampSubmitPage'
 import { Camps } from './pages/CampsPage'
 import { Donor } from './pages/DonorPage'
@@ -31,6 +32,7 @@ export default function App() {
     <Route path="/organization" element={<Organization/>}/>
     <Route path="/organization/register" element={<OrganizationRegister/>}/>
     <Route path="/organization/camps/new" element={<CampSubmit/>}/>
+    <Route path="/centre-desk" element={<CentreDesk/>}/>
     <Route path="/admin" element={<Admin/>}/>
     <Route path="/login" element={<Login/>}/>
     <Route path="/resources" element={<Resources/>}/>

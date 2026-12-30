@@ -253,3 +253,12 @@
 :root[data-theme='dark'] .eligibility-result.wait { border-top-color: #c0444d; }
 :root[data-theme='dark'] .eligibility-result.discuss { border-top-color: #edca78; }
 :root[data-theme='dark'] .danger-btn { color: #ff9ca2; }
+
+/* Live requests: six stages, shared by My requests and the blood centre desk */
+.journey-steps.tracker.live{grid-template-columns:repeat(6,1fr)}
+@media(max-width:720px){.journey-steps.tracker.live{grid-template-columns:repeat(3,1fr);row-gap:14px}}
+.desk-login{display:grid;gap:16px;max-width:420px;margin:0 auto}
+.desk-login h2{display:flex;align-items:center;gap:8px;margin:0}
+.desk-login .form-grid{grid-template-columns:1fr}
+.desk-login .btn{justify-self:start}
+.request-list+.official-note{margin-top:20px}
