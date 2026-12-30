@@ -13,6 +13,14 @@ import {
   CircleX,
 } from 'lucide-react'
 import { PageHero } from '../components'
+import { LiveRequests } from '../components/LiveRequests'
+import {
+  liveMode,
+  loadTracked,
+  postRequest,
+  saveTracked,
+  type TrackedRequest,
+} from '../services/liveRequests'
 import {
   BLOOD_GROUPS,
   COMPONENTS,
@@ -39,6 +47,7 @@ const emptyForm = {
   neededBy: '',
   urgency: URGENCIES[1] as Urgency,
   contactName: '',
+  contactPhone: '',
 }
 
 export function RequestBlood() {
@@ -46,6 +55,8 @@ export function RequestBlood() {
   const [form, setForm] = useState(emptyForm)
   const [radius, setRadius] = useState(10)
   const [status, setStatus] = useState('')
+  const [tracked, setTracked] = useState<TrackedRequest[]>(() => loadTracked())
+  const [sending, setSending] = useState(false)
   const set = <K extends keyof typeof emptyForm>(
     key: K,
     value: (typeof emptyForm)[K],
@@ -63,12 +74,53 @@ export function RequestBlood() {
     )
   }
 
+  const updateTracked = (next: TrackedRequest[]) => {
+    setTracked(next)
+    return saveTracked(next)
+  }
+
+  const submitLive = async () => {
+    setSending(true)
+    setStatus('')
+    try {
+      const created = await postRequest({
+        patient_group: form.patientGroup,
+        component: form.component,
+        units: Number(form.units),
+        urgency: form.urgency,
+        hospital: form.hospital,
+        city: form.city,
+        needed_by: form.neededBy ? new Date(form.neededBy).toISOString() : null,
+        contact_name: form.contactName,
+        contact_phone: form.contactPhone,
+      })
+      const saved = updateTracked([
+        { reference: created.reference, trackingKey: created.tracking_key },
+        ...tracked,
+      ])
+      setStatus(
+        `Request ${created.reference} was sent to the blood centre.` +
+          (saved ? '' : ' This browser cannot save it, so keep this page open.'),
+      )
+      setForm({ ...emptyForm, city: form.city })
+    } catch (error) {
+      setStatus((error as Error).message)
+    } finally {
+      setSending(false)
+    }
+  }
+
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (liveMode) {
+      void submitLive()
+      return
+    }
     const now = new Date().toISOString()
+    const { contactPhone: _, ...details } = form
     const req: BloodRequest = {
       id: crypto.randomUUID(),
-      ...form,
+      ...details,
       units: Math.max(1, Math.min(20, Number(form.units) || 1)),
       stage: 'Posted',
       createdAt: now,
@@ -118,9 +170,10 @@ export function RequestBlood() {
       <main className="wrap page-content">
         <div className="admin-alert urgent-alert">
           <TriangleAlert /> In a life-threatening emergency, call{' '}
-          <a href="tel:112">112</a> or the hospital's blood centre first. This
-          prototype keeps requests in your browser and notifies only fictional
-          sample donors.
+          <a href="tel:112">112</a> or the hospital's blood centre first.{' '}
+          {liveMode
+            ? 'This is a working prototype for demonstration. Please enter made-up details only.'
+            : 'This prototype keeps requests in your browser and notifies only fictional sample donors.'}
         </div>
 
         <div className="request-layout">
@@ -132,8 +185,9 @@ export function RequestBlood() {
               <div>
                 <h2>Request details</h2>
                 <p>
-                  Only the blood group, component, units and city are shared
-                  with donors.
+                  {liveMode
+                    ? 'A blood centre confirms your request before any donor is contacted.'
+                    : 'Only the blood group, component, units and city are shared with donors.'}
                 </p>
               </div>
             </div>
@@ -220,6 +274,18 @@ export function RequestBlood() {
                   onChange={(e) => set('contactName', e.target.value)}
                 />
               </label>
+              {liveMode && (
+                <label>
+                  Your phone number *
+                  <input
+                    type="tel"
+                    required
+                    placeholder="The blood centre calls this number"
+                    value={form.contactPhone}
+                    onChange={(e) => set('contactPhone', e.target.value)}
+                  />
+                </label>
+              )}
             </div>
 
             <div className="compat-box">
@@ -245,11 +311,15 @@ export function RequestBlood() {
             </div>
 
             <label className="check-label donor-consent">
-              <input type="checkbox" required /> I consent to share the blood
-              group, component, units, and city with opted-in donors. The
-              hospital and my name stay private until I choose to share them.
+              <input type="checkbox" required />{' '}
+              {liveMode
+                ? 'I consent to share these details, including my name and phone number, with blood centre staff so that they can confirm the request.'
+                : 'I consent to share the blood group, component, units, and city with opted-in donors. The hospital and my name stay private until I choose to share them.'}
             </label>
             <div className="search-foot">
+              {liveMode ? (
+                <span className="muted">You can track the request on this page.</span>
+              ) : (
               <label className="radius-inline">
                 Notify donors within
                 <select
@@ -264,8 +334,9 @@ export function RequestBlood() {
                   · {preview.length} sample donors match
                 </span>
               </label>
-              <button className="btn primary" type="submit">
-                Post request <ArrowRight size={16} />
+              )}
+              <button className="btn primary" type="submit" disabled={sending}>
+                {sending ? 'Sending…' : 'Post request'} <ArrowRight size={16} />
               </button>
             </div>
           </form>
@@ -310,6 +381,14 @@ export function RequestBlood() {
           </p>
         )}
 
+        {liveMode ? (
+          <LiveRequests
+            tracked={tracked}
+            onForget={(reference) =>
+              updateTracked(tracked.filter((t) => t.reference !== reference))
+            }
+          />
+        ) : (
         <section className="request-list" aria-labelledby="my-requests">
           <div className="results-head">
             <div>
@@ -331,6 +410,7 @@ export function RequestBlood() {
             <RequestCard key={r.id} req={r} onMove={moveTo} onRemove={remove} />
           ))}
         </section>
+        )}
       </main>
     </>
   )
